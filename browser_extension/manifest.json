@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "App Net Blocker Browser Fault",
+  "version": "3.0.0",
+  "description": "Redirects browser navigation to a local animated network fault page while App Net Blocker enables browser fault mode.",
+  "permissions": ["webNavigation", "tabs"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1:18888/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "App Net Blocker Browser Fault"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["fault.html", "fault.css", "fault.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

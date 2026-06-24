@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+blocked_apps_v3.json
+*.lnk
+AppNetBlocker.exe
+AppNetBlocker_v3_1.exe
+AppNetBlocker_v3_2.exe
+AppNetBlocker_v3_3.exe
+AppNetBlocker_v3_4.exe
+AppNetBlocker_v3_5.exe
+AppNetBlocker_v3_5_smooth.exe

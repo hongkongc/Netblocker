@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  --yellow: #ffcc00;
+  --red: #ff2f2f;
+  --bg: #06070a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(255, 47, 47, .2), transparent 28%),
+    linear-gradient(135deg, #050505, #11131a 60%, #050505);
+  color: white;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.fault-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.fault-panel {
+  position: relative;
+  width: min(760px, 92vw);
+  aspect-ratio: 1.2;
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: min(62vw, 470px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 204, 0, .34), rgba(255, 47, 47, .2) 38%, transparent 67%);
+  animation: sirenGlow 1.05s ease-in-out infinite;
+  filter: blur(2px);
+}
+
+.fault-mark {
+  position: relative;
+  z-index: 1;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: min(44vw, 330px);
+  line-height: .78;
+  font-weight: 950;
+  color: var(--yellow);
+  text-shadow:
+    0 0 18px rgba(255, 204, 0, .95),
+    0 0 54px rgba(255, 47, 47, .85),
+    0 0 110px rgba(255, 47, 47, .55);
+  animation: faultBreathe 1.05s ease-in-out infinite;
+}
+
+h1 {
+  position: relative;
+  z-index: 1;
+  margin: 14px 0 0;
+  font-size: clamp(44px, 8vw, 88px);
+  letter-spacing: .1em;
+  text-shadow: 0 0 26px rgba(255, 47, 47, .8);
+  animation: titlePulse 1.05s ease-in-out infinite;
+}
+
+p {
+  position: relative;
+  z-index: 1;
+  max-width: 86vw;
+  margin: 18px auto 0;
+  color: #d6d7df;
+  font-size: clamp(15px, 2vw, 22px);
+  overflow-wrap: anywhere;
+}
+
+button {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  background: var(--yellow);
+  color: #08090d;
+  font: 700 16px "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+
+@keyframes faultBreathe {
+  0%, 100% {
+    transform: scale(.94);
+    color: #ffcc00;
+    filter: brightness(.9);
+  }
+  50% {
+    transform: scale(1.08);
+    color: #fff067;
+    filter: brightness(1.45);
+  }
+}
+
+@keyframes sirenGlow {
+  0%, 100% {
+    transform: scale(.86);
+    opacity: .55;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    opacity: .82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
